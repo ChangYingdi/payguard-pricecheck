@@ -1,0 +1,26 @@
+{
+  "description": "Pre-payment price and risk gate for Solana agents, grounded in CoinGecko market data.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "payguard-pricecheck",
+  "private": true,
+  "scripts": {
+    "check": "node src/index.ts",
+    "demo:offline": "node src/index.ts --quote examples/quote-fair.json --offline",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "mcp": "node src/mcp.ts",
+    "demo:devnet": "node scripts/devnet-demo.ts",
+    "demo:live": "node src/index.ts --quote examples/quote-usdc.json"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}
