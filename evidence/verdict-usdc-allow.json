@@ -1,0 +1,102 @@
+{
+  "decision": "ALLOW",
+  "tokenId": "usd-coin",
+  "quotedPriceUsd": 1,
+  "marketPriceUsd": 0.999812,
+  "deviationBps": 2,
+  "amountUsd": 250,
+  "mintAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "reasons": [
+    {
+      "check": "price-deviation",
+      "outcome": "pass",
+      "observed": "2 bps from market",
+      "threshold": "warn at >= 100 bps",
+      "detail": "Quoted $1 tracks the CoinGecko market price of $1."
+    },
+    {
+      "check": "liquidity",
+      "outcome": "pass",
+      "observed": "$16,234,942,189 traded in 24h",
+      "threshold": "warn below $1,000,000",
+      "detail": "24h volume supports a payment of this size."
+    },
+    {
+      "check": "volatility",
+      "outcome": "pass",
+      "observed": "0.03% in 24h",
+      "threshold": "warn at >= 15%",
+      "detail": "24h move is inside the normal band."
+    },
+    {
+      "check": "payment-size",
+      "outcome": "pass",
+      "observed": "$250",
+      "threshold": "single-payment ceiling $10,000",
+      "detail": "Amount is inside the per-payment ceiling."
+    },
+    {
+      "check": "pool-liquidity",
+      "outcome": "pass",
+      "observed": "$9,987,535,848.32 in deepest pool (raydium-clmm)",
+      "threshold": "warn below $250,000",
+      "detail": "Deepest pool can absorb this payment."
+    },
+    {
+      "check": "pool-age",
+      "outcome": "pass",
+      "observed": "oldest pool is 220.3 days old",
+      "threshold": "warn below 14d, block below 1d",
+      "detail": "Pools for this mint have survived long enough to have a track record."
+    },
+    {
+      "check": "holder-concentration",
+      "outcome": "pass",
+      "observed": "top 10 holders own 39.4% of supply",
+      "threshold": "warn at >= 50%, block at >= 75%",
+      "detail": "Holder distribution is not dominated by the top 10."
+    },
+    {
+      "check": "mint-authority",
+      "outcome": "pass",
+      "observed": "mint authority retained (trusted issuer)",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "Mint is on the trusted-issuer list; retained mint authority is expected and accepted by policy."
+    },
+    {
+      "check": "freeze-authority",
+      "outcome": "pass",
+      "observed": "freeze authority retained (trusted issuer)",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "Mint is on the trusted-issuer list; retained freeze authority is expected and accepted by policy."
+    },
+    {
+      "check": "gt-score",
+      "outcome": "pass",
+      "observed": "GeckoTerminal score 79.2/100",
+      "threshold": "warn below 50",
+      "detail": "Composite trust score is acceptable."
+    }
+  ],
+  "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=usd-coin",
+  "dataFetchedAt": "2026-12-07T07:45:33.857Z",
+  "dataMode": "live",
+  "onchain": {
+    "symbol": "USDC",
+    "topPoolReserveUsd": 9987535848.3237,
+    "topPoolAgeDays": 5.774634525462963,
+    "oldestPoolAgeDays": 220.32325721064814,
+    "top10HolderPct": 39.4338,
+    "gtScore": 79.22077922077922,
+    "mintAuthority": "yes",
+    "freezeAuthority": "yes",
+    "isHoneypot": "unknown",
+    "sources": [
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools?page=1",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info"
+    ],
+    "fetchedAt": "2026-12-07T07:45:35.423Z"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "decision": "FLAG",
+  "tokenId": "bonk",
+  "quotedPriceUsd": 0.00000196,
+  "marketPriceUsd": 0.00000195,
+  "deviationBps": 51,
+  "amountUsd": 250,
+  "mintAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "reasons": [
+    {
+      "check": "price-deviation",
+      "outcome": "pass",
+      "observed": "51 bps from market",
+      "threshold": "warn at >= 100 bps",
+      "detail": "Quoted $0 tracks the CoinGecko market price of $0."
+    },
+    {
+      "check": "liquidity",
+      "outcome": "pass",
+      "observed": "$25,003,002 traded in 24h",
+      "threshold": "warn below $1,000,000",
+      "detail": "24h volume supports a payment of this size."
+    },
+    {
+      "check": "volatility",
+      "outcome": "pass",
+      "observed": "10.70% in 24h",
+      "threshold": "warn at >= 15%",
+      "detail": "24h move is inside the normal band."
+    },
+    {
+      "check": "payment-size",
+      "outcome": "pass",
+      "observed": "$250",
+      "threshold": "single-payment ceiling $10,000",
+      "detail": "Amount is inside the per-payment ceiling."
+    },
+    {
+      "check": "pool-liquidity",
+      "outcome": "warn",
+      "observed": "$191,067.23 in deepest pool (orca)",
+      "threshold": "warn below $250,000",
+      "detail": "Exit liquidity is fragmented or thin; size the payment against the pool, not the headline market cap."
+    },
+    {
+      "check": "pool-age",
+      "outcome": "pass",
+      "observed": "oldest pool is 1432.0 days old",
+      "threshold": "warn below 14d, block below 1d",
+      "detail": "Pools for this mint have survived long enough to have a track record."
+    },
+    {
+      "check": "holder-concentration",
+      "outcome": "pass",
+      "observed": "top 10 holders own 40.8% of supply",
+      "threshold": "warn at >= 50%, block at >= 75%",
+      "detail": "Holder distribution is not dominated by the top 10."
+    },
+    {
+      "check": "mint-authority",
+      "outcome": "pass",
+      "observed": "mint authority renounced",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "No mint authority: that rug lever does not exist."
+    },
+    {
+      "check": "freeze-authority",
+      "outcome": "pass",
+      "observed": "freeze authority renounced",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "No freeze authority: that rug lever does not exist."
+    },
+    {
+      "check": "gt-score",
+      "outcome": "pass",
+      "observed": "GeckoTerminal score 59.3/100",
+      "threshold": "warn below 50",
+      "detail": "Composite trust score is acceptable."
+    }
+  ],
+  "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bonk",
+  "dataFetchedAt": "2026-12-07T07:45:39.309Z",
+  "dataMode": "live",
+  "onchain": {
+    "symbol": "Bonk",
+    "topPoolReserveUsd": 191067.2304,
+    "topPoolAgeDays": 220.32334356481482,
+    "oldestPoolAgeDays": 1431.9783088425927,
+    "top10HolderPct": 40.781600000000005,
+    "gtScore": 59.34756493506493,
+    "mintAuthority": "no",
+    "freezeAuthority": "no",
+    "isHoneypot": "unknown",
+    "sources": [
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+    ],
+    "fetchedAt": "2026-12-07T07:45:40.884Z"
+  }
+}

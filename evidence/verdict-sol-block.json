@@ -1,0 +1,102 @@
+{
+  "decision": "BLOCK",
+  "tokenId": "solana",
+  "quotedPriceUsd": 68.39,
+  "marketPriceUsd": 61.61,
+  "deviationBps": 1100,
+  "amountUsd": 250,
+  "mintAddress": "So11111111111111111111111111111111111111112",
+  "reasons": [
+    {
+      "check": "price-deviation",
+      "outcome": "block",
+      "observed": "1100 bps from market",
+      "threshold": "block at >= 300 bps",
+      "detail": "Quoted $68.39 vs CoinGecko market $61.61. Paying this quote overpays by 11.00%."
+    },
+    {
+      "check": "liquidity",
+      "outcome": "pass",
+      "observed": "$4,227,269,377 traded in 24h",
+      "threshold": "warn below $1,000,000",
+      "detail": "24h volume supports a payment of this size."
+    },
+    {
+      "check": "volatility",
+      "outcome": "pass",
+      "observed": "4.43% in 24h",
+      "threshold": "warn at >= 15%",
+      "detail": "24h move is inside the normal band."
+    },
+    {
+      "check": "payment-size",
+      "outcome": "pass",
+      "observed": "$250",
+      "threshold": "single-payment ceiling $10,000",
+      "detail": "Amount is inside the per-payment ceiling."
+    },
+    {
+      "check": "pool-liquidity",
+      "outcome": "pass",
+      "observed": "$1,972,982,108.31 in deepest pool (raydium-clmm)",
+      "threshold": "warn below $250,000",
+      "detail": "Deepest pool can absorb this payment."
+    },
+    {
+      "check": "pool-age",
+      "outcome": "pass",
+      "observed": "oldest pool is 220.3 days old",
+      "threshold": "warn below 14d, block below 1d",
+      "detail": "Pools for this mint have survived long enough to have a track record."
+    },
+    {
+      "check": "holder-concentration",
+      "outcome": "warn",
+      "observed": "top 10 holders own 59.7% of supply",
+      "threshold": "warn at >= 50%, block at >= 75%",
+      "detail": "Concentrated supply: a few wallets can move or dump this market."
+    },
+    {
+      "check": "mint-authority",
+      "outcome": "pass",
+      "observed": "mint authority renounced",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "No mint authority: that rug lever does not exist."
+    },
+    {
+      "check": "freeze-authority",
+      "outcome": "pass",
+      "observed": "freeze authority renounced",
+      "threshold": "renounced, or trusted-issuer mint",
+      "detail": "No freeze authority: that rug lever does not exist."
+    },
+    {
+      "check": "gt-score",
+      "outcome": "pass",
+      "observed": "GeckoTerminal score 89.6/100",
+      "threshold": "warn below 50",
+      "detail": "Composite trust score is acceptable."
+    }
+  ],
+  "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
+  "dataFetchedAt": "2026-12-07T07:45:36.555Z",
+  "dataMode": "live",
+  "onchain": {
+    "symbol": "SOL",
+    "topPoolReserveUsd": 1972982108.3058,
+    "topPoolAgeDays": 1.4129303703703704,
+    "oldestPoolAgeDays": 220.3233586111111,
+    "top10HolderPct": 59.6606,
+    "gtScore": 89.6103896103896,
+    "mintAuthority": "no",
+    "freezeAuthority": "no",
+    "isHoneypot": "unknown",
+    "sources": [
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools?page=1",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders",
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info"
+    ],
+    "fetchedAt": "2026-12-07T07:45:38.184Z"
+  }
+}
