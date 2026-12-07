@@ -1,0 +1,21 @@
+{
+  "mintAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "symbol": "Bonk",
+  "priceUsd": 1.96e-06,
+  "totalReserveUsd": 1309385.19,
+  "topPoolReserveUsd": 190594,
+  "topPoolAddress": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+  "topPoolDex": "orca",
+  "topPoolAgeDays": 220,
+  "top10HolderPct": 40.78,
+  "gtScore": 59.3,
+  "mintAuthority": "no",
+  "freezeAuthority": "no",
+  "isHoneypot": "unknown",
+  "fetchedAt": "2026-12-07T07:33:05.000Z",
+  "sources": [
+    "offline fixture shaped like GET /onchain/networks/solana/tokens/{mint} (+ /pools, /top_holders, /info); values recorded from a real Analyst response on 2026-12-07, see evidence/samples/"
+  ],
+  "mode": "offline-fixture",
+  "oldestPoolAgeDays": 900
+}
