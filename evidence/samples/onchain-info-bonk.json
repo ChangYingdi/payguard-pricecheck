@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": {
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "symbol": "Bonk",
+    "gt_score": 59.34756493506493,
+    "gt_score_details": {
+      "pool": 62.857,
+      "transaction": 80,
+      "creation": 100,
+      "info": 100,
+      "holders": 75
+    },
+    "gt_verified": true,
+    "holders": {
+      "count": 1015231,
+      "distribution_percentage": {
+        "top_10": "40.7816",
+        "11_20": "9.7919",
+        "21_40": "11.393",
+        "rest": "38.0335"
+      },
+      "last_updated": "2026-12-07T07:33:05Z"
+    },
+    "mint_authority": "no",
+    "freeze_authority": "no",
+    "is_honeypot": "unknown",
+    "developer_holding_percentage": "0.0"
+  }
+}

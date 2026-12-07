@@ -1,0 +1,34 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /coins/markets?vs_currency=usd&ids=solana,usd-coin,bonk",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": [
+    {
+      "id": "usd-coin",
+      "symbol": "usdc",
+      "current_price": 0.99979,
+      "market_cap": 68908894285,
+      "total_volume": 16237410312,
+      "price_change_percentage_24h": 0.01673,
+      "last_updated": "2026-12-07T07:41:52.000Z"
+    },
+    {
+      "id": "solana",
+      "symbol": "sol",
+      "current_price": 61.84,
+      "market_cap": 36702716385,
+      "total_volume": 4242615742,
+      "price_change_percentage_24h": 4.76685,
+      "last_updated": "2026-12-07T07:41:52.000Z"
+    },
+    {
+      "id": "bonk",
+      "symbol": "bonk",
+      "current_price": 0.00000195,
+      "market_cap": 172019642,
+      "total_volume": 25030217,
+      "price_change_percentage_24h": 10.57842,
+      "last_updated": "2026-12-07T07:41:52.000Z"
+    }
+  ]
+}

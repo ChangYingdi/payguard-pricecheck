@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": {
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "decimals": 5,
+    "coingecko_coin_id": "bonk",
+    "price_usd": "0.000001956717685",
+    "fdv_usd": "172179929.666675",
+    "total_reserve_in_usd": "1309385.1901565263241008",
+    "volume_usd": {
+      "h24": "693516.021194055"
+    },
+    "market_cap_usd": "172179929.668493"
+  }
+}

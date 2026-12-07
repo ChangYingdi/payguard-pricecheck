@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": {
+    "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "symbol": "USDC",
+    "gt_score": 79.22077922077922,
+    "gt_score_details": {
+      "pool": 57.143,
+      "transaction": 100,
+      "creation": 0,
+      "info": 100,
+      "holders": 87.5
+    },
+    "gt_verified": true,
+    "holders": {
+      "count": 9681581,
+      "distribution_percentage": {
+        "top_10": "39.4338",
+        "11_20": "5.2918",
+        "21_40": "4.8547",
+        "rest": "50.4197"
+      },
+      "last_updated": "2026-12-07T07:33:50Z"
+    },
+    "mint_authority": "yes",
+    "freeze_authority": "yes",
+    "is_honeypot": "unknown",
+    "developer_holding_percentage": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": {
+    "last_updated_at": "2026-12-07T07:33:50.846Z",
+    "holders": [
+      {
+        "rank": 1,
+        "address": "7VHUFJHWu2CuExkJcJrzhQPJ2oygupTWkL2A2For4BmE",
+        "label": null,
+        "percentage": "18.9663"
+      },
+      {
+        "rank": 2,
+        "address": "H8BgJgae6qhMtf7BM2JtddywSQt11WdxHHxkGLNX5hss",
+        "label": null,
+        "percentage": "8.724"
+      },
+      {
+        "rank": 3,
+        "address": "8Vkgsarud8mSc1gkzayGA7XhNQfq4wDJRxTWDgq8RaJD",
+        "label": null,
+        "percentage": "1.941"
+      },
+      {
+        "rank": 4,
+        "address": "DBD8hAwLDRQkTsu6EqviaYNGKPnsAMmQonxf7AH8ZcFY",
+        "label": null,
+        "percentage": "1.8358"
+      },
+      {
+        "rank": 5,
+        "address": "4Dg89gRmz8rUrTRiBP6XzfWJWtEuAxEYAWXn64AE3xvi",
+        "label": null,
+        "percentage": "1.7704"
+      },
+      {
+        "rank": 6,
+        "address": "E1bQJ8eMMn3zmeSewW3HQ8zmJr7KR75JonbwAtWx2bux",
+        "label": null,
+        "percentage": "1.4304"
+      },
+      {
+        "rank": 7,
+        "address": "8DfHuYFv7VQ6wgcGtVDN2vtFn5ezF52hHNtPWYcqm8hU",
+        "label": null,
+        "percentage": "1.3231"
+      },
+      {
+        "rank": 8,
+        "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+        "label": null,
+        "percentage": "1.2274"
+      },
+      {
+        "rank": 9,
+        "address": "AVzP2GeRmqGphJsMxWoqjpUifPpCret7LqWhD8NWQK49",
+        "label": null,
+        "percentage": "1.1976"
+      },
+      {
+        "rank": 10,
+        "address": "3csuXZKah5rgpb8RiwX9XfjrMxcp3u1K9mBdCwL51spj",
+        "label": null,
+        "percentage": "1.0178"
+      }
+    ]
+  }
+}

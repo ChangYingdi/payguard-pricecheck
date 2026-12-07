@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-07T07:42:38.207Z",
+  "endpoint": "GET /onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "note": "Real CoinGecko Pro (Analyst) response, fields trimmed for size. No credentials.",
+  "data": {
+    "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "decimals": 6,
+    "coingecko_coin_id": "usd-coin",
+    "price_usd": "1.0024496444",
+    "fdv_usd": "8189503216.1702",
+    "total_reserve_in_usd": "303903079.92624739957098",
+    "volume_usd": {
+      "h24": "578218866.182153"
+    },
+    "market_cap_usd": "69091637699.5151"
+  }
+}
