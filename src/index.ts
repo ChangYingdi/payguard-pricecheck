@@ -78,7 +78,17 @@ async function main(): Promise<void> {
   });
 
   const logPath = argValue(args, "--log");
-  if (logPath) await appendAuditLog(logPath, quote, verdict);
+  if (logPath) {
+    try {
+      await appendAuditLog(logPath, quote, verdict);
+    } catch (err) {
+      // The verdict stands even if the audit trail cannot be written;
+      // say so on stderr instead of swallowing the decision.
+      console.error(
+        `warning: audit log write failed: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
 
   console.log(JSON.stringify(verdict, null, 2));
   process.exitCode =

@@ -23,7 +23,9 @@ export interface MarketSnapshot {
   tokenId: string;
   priceUsd: number;
   volume24hUsd: number;
-  priceChange24hPct: number;
+  /** Null when CoinGecko reports no 24h change (new listings); the gate
+   *  warns on unknown volatility instead of assuming zero. */
+  priceChange24hPct: number | null;
   marketCapUsd: number | null;
   /** ISO timestamp of when the data was fetched (or recorded, for fixtures) */
   fetchedAt: string;
@@ -111,13 +113,34 @@ export interface PolicyConfig {
    * blocked. Empty means the check is off.
    */
   counterpartyAllowlist: string[];
+  /**
+   * Live market data older than this (seconds) raises a staleness
+   * warning. Recorded offline fixtures are exempt — they are replay,
+   * not a claim about now.
+   */
+  maxDataAgeSeconds: number;
+  /** Payment above this % of the deepest pool's reserve warns (exit impact) */
+  poolImpactWarnPct: number;
+  /** Payment above this % of the deepest pool's reserve blocks */
+  poolImpactBlockPct: number;
+  /**
+   * On-chain spot price vs markets price divergence that warns, bps.
+   * A mint whose own pools price it far from the named token's market
+   * price is the wrong mint (or a lookalike), whatever its pools say.
+   */
+  mintPriceDeviationWarnBps: number;
+  /** Mint/market price divergence that blocks, bps */
+  mintPriceDeviationBlockBps: number;
 }
 
 export type Decision = "ALLOW" | "FLAG" | "BLOCK";
 
 export interface Reason {
   check: string;
-  outcome: "pass" | "warn" | "block";
+  /** "info" records a check that ran but cannot pass/fail on the data
+   *  CoinGecko returns (e.g. honeypot "unknown"); it never changes
+   *  the decision, but the check is never silently skipped either. */
+  outcome: "pass" | "info" | "warn" | "block";
   observed: string;
   threshold: string;
   detail: string;

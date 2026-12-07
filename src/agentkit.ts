@@ -8,8 +8,9 @@ import type { PolicyConfig, QuoteRequest, Verdict } from "./types.ts";
  * calls before signing a swap or payment. The plugin shape follows
  * solana-agent-kit v2 (name / methods / actions / initialize); it is
  * declared structurally so this package does not need the full kit as a
- * dependency — drop the exported plugin into `new SolanaAgentKit(...,
- * [PriceCheckPlugin])` and the action is live.
+ * dependency — register it the v2 way,
+ * `new SolanaAgentKit(wallet, rpcUrl, config).use(PriceCheckPlugin)`,
+ * and the action is live.
  *
  * The handler never signs anything. It returns the verdict; the agent's
  * own policy decides whether FLAG proceeds. BLOCK means do not sign.

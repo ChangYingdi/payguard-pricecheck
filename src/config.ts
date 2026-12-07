@@ -34,6 +34,11 @@ export const defaultPolicy: PolicyConfig = {
   // USDC/USDT payments for it would train operators to ignore the gate.
   trustedMints: [MINTS.usdc, MINTS.usdt],
   counterpartyAllowlist: [],
+  maxDataAgeSeconds: 180,
+  poolImpactWarnPct: 5,
+  poolImpactBlockPct: 25,
+  mintPriceDeviationWarnBps: 300,
+  mintPriceDeviationBlockBps: 1000,
 };
 
 export interface AppConfig {

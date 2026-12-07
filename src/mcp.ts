@@ -103,13 +103,15 @@ async function handle(req: JsonRpcRequest): Promise<void> {
       if (
         !quote.tokenId ||
         !Number.isFinite(quote.quotedPriceUsd) ||
-        !Number.isFinite(quote.amountUsd)
+        quote.quotedPriceUsd <= 0 ||
+        !Number.isFinite(quote.amountUsd) ||
+        quote.amountUsd <= 0
       ) {
         reply(req.id, {
           content: [
             {
               type: "text",
-              text: "Invalid arguments: tokenId, quotedPriceUsd and amountUsd are required.",
+              text: "Invalid arguments: tokenId is required and quotedPriceUsd/amountUsd must be positive numbers.",
             },
           ],
           isError: true,

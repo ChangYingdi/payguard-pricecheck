@@ -1,6 +1,6 @@
 import type { AppConfig } from "./config.ts";
 import { fetchMarketSnapshot, fetchOnchainSnapshot } from "./coingecko.ts";
-import { evaluatePolicy } from "./policy.ts";
+import { evaluatePolicy, validateQuote } from "./policy.ts";
 import type {
   MarketSnapshot,
   OnchainSnapshot,
@@ -26,6 +26,7 @@ export async function checkQuote(
   quote: QuoteRequest,
   opts: CheckOptions,
 ): Promise<Verdict> {
+  validateQuote(quote);
   const snapshot =
     opts.snapshot ?? (await fetchMarketSnapshot(opts.cfg, quote.tokenId));
   if (snapshot.tokenId !== quote.tokenId) {
