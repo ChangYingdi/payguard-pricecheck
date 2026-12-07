@@ -12,12 +12,17 @@ an operator-controlled policy, and returns an auditable verdict —
 **ALLOW**, **FLAG**, or **BLOCK** — with every reason tied to the number
 that produced it.
 
-This is not a due-diligence memo generator. A memo informs a human after
-the fact; PriceCheck is a synchronous gate inside the agent's execution
-path that can stop the payment. It is the Payguard policy-gate pattern
-(per-payment ceilings, counterparty allowlists, verdict audit records)
-moved from payment authorization to quote verification, with CoinGecko
-as the data core.
+This is not a due-diligence memo generator, a pool scout, or a
+dashboard. Those inform a human after the fact; PriceCheck is a
+synchronous gate inside the agent's execution path that can stop the
+payment, and it judges the quote the agent actually holds — from any
+venue, not one DEX's router. It is the Payguard policy-gate pattern
+(per-payment ceilings, counterparty allowlists, verdict audit records,
+exit codes a runtime can branch on) moved from payment authorization
+to quote verification, with CoinGecko as the data core. Malformed
+quotes and unusable market data throw instead of sliding through as
+NaN comparisons that read as "pass"; missing on-chain fields warn by
+name instead of silently skipping the check.
 
 ![BLOCK verdict: SOL quoted 11% over market](docs/screenshot-block.png)
 
@@ -30,15 +35,17 @@ timestamps. Any block → **BLOCK**; any warning → **FLAG**; otherwise
 
 | Check | Data | Default policy |
 |---|---|---|
-| Price deviation | Quoted price vs CoinGecko market price | warn ≥ 100 bps, block ≥ 300 bps |
+| Price deviation | Quoted price vs CoinGecko market price | warn ≥ 100 bps, block ≥ 300 bps, either direction (far under market is bait or a stale pool, not a gift) |
+| Data freshness | Live fetch timestamp | warn when live data is older than 180s |
+| Mint price consistency | Mint's own pool spot price vs named token's market price | warn ≥ 300 bps, block ≥ 1,000 bps (lookalike-mint trap) |
 | Liquidity | 24h traded volume | warn < $1M, block < $100k |
 | Volatility | Absolute 24h price move | warn ≥ 15%, block ≥ 35% |
 | Payment size | Amount vs per-payment ceiling | block > $10,000 |
 | Counterparty allowlist | Payee vs operator allowlist (when configured) | block if not listed |
-| Pool liquidity | Deepest DEX pool reserve for the mint | warn < $250k, block < $25k |
+| Pool liquidity + impact | Deepest DEX pool reserve; payment as % of it | warn < $250k or ≥ 5% impact, block < $25k or ≥ 25% impact |
 | Pool age | Oldest pool age for the mint | warn < 14d, block < 1d |
 | Holder concentration | Top-10 holder share of supply | warn ≥ 50%, block ≥ 75% |
-| Honeypot | CoinGecko honeypot flag | block if flagged |
+| Honeypot | CoinGecko honeypot flag | block if flagged; "unknown" (CoinGecko's normal Solana answer) is recorded, not skipped |
 | Mint / freeze authority | Issuer-retained authorities | warn, unless trusted-issuer mint |
 | GT score | GeckoTerminal composite trust score | warn < 50/100 |
 
@@ -50,7 +57,10 @@ on the **oldest** pool, not the deepest. USDC/USDT retain mint and
 freeze authority by design (Circle/Tether), so trusted-issuer mints pass
 the authority checks while every other check still applies. If a mint
 is named but on-chain data cannot be read, the verdict warns instead of
-silently passing — the gate fails loud, never silent.
+silently passing; individual unknown fields (pool age, holders, score,
+authority) warn by name, and one dead on-chain endpoint degrades to
+warned fields while the surviving endpoints still judge. The gate
+fails loud, never silent.
 
 ![ALLOW verdict: fair USDC quote](docs/screenshot-allow.png)
 ![FLAG verdict: BONK thin exit liquidity](docs/screenshot-flag.png)
@@ -66,8 +76,8 @@ cp .env.example .env   # add your CoinGecko API key (optional, see below)
 # Live verdicts (real CoinGecko data)
 node src/index.ts --quote examples/quote-usdc.json    # ALLOW
 node src/index.ts --quote examples/quote-bonk.json    # FLAG (thin pool)
-node src/index.ts --token solana --quoted 68.39 --amount 250 \
-  --mint So11111111111111111111111111111111111111112  # BLOCK (11% over market)
+node src/index.ts --token solana --quoted 68.46 --amount 250 \
+  --mint So11111111111111111111111111111111111111112  # BLOCK at recording-time prices (11% over market); adjust --quoted to ~11% over the live SOL price
 
 # Offline: recorded fixtures, no key, no network
 node src/index.ts --quote examples/quote-fair.json --offline
@@ -76,7 +86,7 @@ node src/index.ts --quote examples/quote-inflated.json --offline
 # Append every verdict to a JSONL audit log
 node src/index.ts --quote examples/quote-usdc.json --log logs/verdicts.jsonl
 
-# Tests (24 unit tests: policy matrix, on-chain layer, MCP, Agent Kit)
+# Tests (40 unit tests: policy matrix, on-chain layer, MCP, Agent Kit, adversarial fail-closed cases)
 npm test
 
 # End-to-end demo: gate in front of a Solana signature
@@ -111,7 +121,8 @@ at it and instruct the agent to call it before signing.
 ```ts
 import { PriceCheckPlugin } from "./src/agentkit.ts";
 
-const agent = new SolanaAgentKit(wallet, rpcUrl, config, [PriceCheckPlugin]);
+const agent = new SolanaAgentKit(wallet, rpcUrl, config)
+  .use(PriceCheckPlugin);
 // The agent now has a CHECK_SWAP_QUOTE action. It never signs;
 // it returns ALLOW / FLAG / BLOCK with reasons.
 ```
@@ -178,7 +189,7 @@ src/
 scripts/
   devnet-demo.ts        gate-in-front-of-signature replay + evidence
   render-screenshots.py typesets evidence verdicts into docs/*.png
-test/            24 tests: policy matrix, on-chain layer, integrations
+test/            40 tests: policy matrix, on-chain layer, integrations, adversarial
 examples/        sample quotes + recorded fixtures for offline runs
 evidence/        real verdicts, devnet demo record, API samples
 docs/            screenshots rendered from the evidence verdicts
@@ -196,5 +207,7 @@ always states the threshold each observation was judged against.
 
 Built during the Long Tail hackathon window (project created
 2026-12-06). Working today: live market + on-chain gate, CLI, MCP tool,
-Agent Kit plugin, audit log, devnet replay, 24 unit tests. See
-`BUILD-PLAN.md` for the remaining submission checklist.
+Agent Kit plugin, audit log, devnet replay, 40 unit tests
+(including adversarial fail-closed cases: NaN/negative quotes,
+null market fields, unknown on-chain data, lookalike mints, dead
+endpoints). Remaining before submission: demo video.
