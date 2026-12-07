@@ -2,7 +2,7 @@
   "decision": "ALLOW",
   "tokenId": "usd-coin",
   "quotedPriceUsd": 1,
-  "marketPriceUsd": 0.999812,
+  "marketPriceUsd": 0.999793,
   "deviationBps": 2,
   "amountUsd": 250,
   "mintAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -11,13 +11,20 @@
       "check": "price-deviation",
       "outcome": "pass",
       "observed": "2 bps from market",
-      "threshold": "warn at >= 100 bps",
+      "threshold": "warn at >= 100 bps either way",
       "detail": "Quoted $1 tracks the CoinGecko market price of $1."
+    },
+    {
+      "check": "data-freshness",
+      "outcome": "pass",
+      "observed": "market data fetched 2s ago",
+      "threshold": "warn when live data is older than 180s",
+      "detail": "Verdict rests on freshly fetched market data."
     },
     {
       "check": "liquidity",
       "outcome": "pass",
-      "observed": "$16,234,942,189 traded in 24h",
+      "observed": "$16,279,266,812 traded in 24h",
       "threshold": "warn below $1,000,000",
       "detail": "24h volume supports a payment of this size."
     },
@@ -36,10 +43,17 @@
       "detail": "Amount is inside the per-payment ceiling."
     },
     {
+      "check": "mint-price-consistency",
+      "outcome": "pass",
+      "observed": "mint pools price it 27 bps from the usd-coin market price",
+      "threshold": "warn at >= 300 bps, block at >= 1000 bps",
+      "detail": "Mint spot price agrees with the market price; the mint is the token the quote names."
+    },
+    {
       "check": "pool-liquidity",
       "outcome": "pass",
-      "observed": "$9,987,535,848.32 in deepest pool (raydium-clmm)",
-      "threshold": "warn below $250,000",
+      "observed": "$9,987,535,848.32 in deepest pool (raydium-clmm); payment is 0.00% of it",
+      "threshold": "warn below $250,000 reserve or >= 5% impact, block below $25,000 or >= 25% impact",
       "detail": "Deepest pool can absorb this payment."
     },
     {
@@ -52,9 +66,16 @@
     {
       "check": "holder-concentration",
       "outcome": "pass",
-      "observed": "top 10 holders own 39.4% of supply",
+      "observed": "top 10 holders own 39.5% of supply",
       "threshold": "warn at >= 50%, block at >= 75%",
       "detail": "Holder distribution is not dominated by the top 10."
+    },
+    {
+      "check": "honeypot",
+      "outcome": "info",
+      "observed": "CoinGecko honeypot status unknown for this mint",
+      "threshold": "any honeypot flag blocks",
+      "detail": "Honeypot detection does not cover this mint; pool, holder and authority checks carry the weight here."
     },
     {
       "check": "mint-authority",
@@ -79,14 +100,14 @@
     }
   ],
   "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=usd-coin",
-  "dataFetchedAt": "2026-12-07T07:45:33.857Z",
+  "dataFetchedAt": "2026-12-07T07:52:25.907Z",
   "dataMode": "live",
   "onchain": {
     "symbol": "USDC",
     "topPoolReserveUsd": 9987535848.3237,
-    "topPoolAgeDays": 5.774634525462963,
-    "oldestPoolAgeDays": 220.32325721064814,
-    "top10HolderPct": 39.4338,
+    "topPoolAgeDays": 5.779406736111111,
+    "oldestPoolAgeDays": 220.3280294212963,
+    "top10HolderPct": 39.5348,
     "gtScore": 79.22077922077922,
     "mintAuthority": "yes",
     "freezeAuthority": "yes",
@@ -97,6 +118,6 @@
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders",
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info"
     ],
-    "fetchedAt": "2026-12-07T07:45:35.423Z"
+    "fetchedAt": "2026-12-07T07:52:27.742Z"
   }
 }

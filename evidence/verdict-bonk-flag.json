@@ -2,29 +2,36 @@
   "decision": "FLAG",
   "tokenId": "bonk",
   "quotedPriceUsd": 0.00000196,
-  "marketPriceUsd": 0.00000195,
-  "deviationBps": 51,
+  "marketPriceUsd": 0.00000196,
+  "deviationBps": 0,
   "amountUsd": 250,
   "mintAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
   "reasons": [
     {
       "check": "price-deviation",
       "outcome": "pass",
-      "observed": "51 bps from market",
-      "threshold": "warn at >= 100 bps",
+      "observed": "0 bps from market",
+      "threshold": "warn at >= 100 bps either way",
       "detail": "Quoted $0 tracks the CoinGecko market price of $0."
+    },
+    {
+      "check": "data-freshness",
+      "outcome": "pass",
+      "observed": "market data fetched 1s ago",
+      "threshold": "warn when live data is older than 180s",
+      "detail": "Verdict rests on freshly fetched market data."
     },
     {
       "check": "liquidity",
       "outcome": "pass",
-      "observed": "$25,003,002 traded in 24h",
+      "observed": "$24,063,695 traded in 24h",
       "threshold": "warn below $1,000,000",
       "detail": "24h volume supports a payment of this size."
     },
     {
       "check": "volatility",
       "outcome": "pass",
-      "observed": "10.70% in 24h",
+      "observed": "11.23% in 24h",
       "threshold": "warn at >= 15%",
       "detail": "24h move is inside the normal band."
     },
@@ -36,11 +43,18 @@
       "detail": "Amount is inside the per-payment ceiling."
     },
     {
+      "check": "mint-price-consistency",
+      "outcome": "pass",
+      "observed": "mint pools price it 3 bps from the bonk market price",
+      "threshold": "warn at >= 300 bps, block at >= 1000 bps",
+      "detail": "Mint spot price agrees with the market price; the mint is the token the quote names."
+    },
+    {
       "check": "pool-liquidity",
       "outcome": "warn",
-      "observed": "$191,067.23 in deepest pool (orca)",
-      "threshold": "warn below $250,000",
-      "detail": "Exit liquidity is fragmented or thin; size the payment against the pool, not the headline market cap."
+      "observed": "$191,417.06 in deepest pool (orca); payment is 0.13% of it",
+      "threshold": "warn below $250,000 reserve or >= 5% impact, block below $25,000 or >= 25% impact",
+      "detail": "Exit liquidity is thin relative to this payment; size against the pool, not the headline market cap."
     },
     {
       "check": "pool-age",
@@ -55,6 +69,13 @@
       "observed": "top 10 holders own 40.8% of supply",
       "threshold": "warn at >= 50%, block at >= 75%",
       "detail": "Holder distribution is not dominated by the top 10."
+    },
+    {
+      "check": "honeypot",
+      "outcome": "info",
+      "observed": "CoinGecko honeypot status unknown for this mint",
+      "threshold": "any honeypot flag blocks",
+      "detail": "Honeypot detection does not cover this mint; pool, holder and authority checks carry the weight here."
     },
     {
       "check": "mint-authority",
@@ -79,13 +100,13 @@
     }
   ],
   "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bonk",
-  "dataFetchedAt": "2026-12-07T07:45:39.309Z",
+  "dataFetchedAt": "2026-12-07T07:52:29.269Z",
   "dataMode": "live",
   "onchain": {
     "symbol": "Bonk",
-    "topPoolReserveUsd": 191067.2304,
-    "topPoolAgeDays": 220.32334356481482,
-    "oldestPoolAgeDays": 1431.9783088425927,
+    "topPoolReserveUsd": 191417.0644,
+    "topPoolAgeDays": 220.32808118055556,
+    "oldestPoolAgeDays": 1431.9830464583333,
     "top10HolderPct": 40.781600000000005,
     "gtScore": 59.34756493506493,
     "mintAuthority": "no",
@@ -97,6 +118,6 @@
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders",
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
     ],
-    "fetchedAt": "2026-12-07T07:45:40.884Z"
+    "fetchedAt": "2026-12-07T07:52:30.214Z"
   }
 }

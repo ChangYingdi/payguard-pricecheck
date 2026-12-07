@@ -1,30 +1,37 @@
 {
   "decision": "BLOCK",
   "tokenId": "solana",
-  "quotedPriceUsd": 68.39,
-  "marketPriceUsd": 61.61,
-  "deviationBps": 1100,
+  "quotedPriceUsd": 68.46,
+  "marketPriceUsd": 61.68,
+  "deviationBps": 1099,
   "amountUsd": 250,
   "mintAddress": "So11111111111111111111111111111111111111112",
   "reasons": [
     {
       "check": "price-deviation",
       "outcome": "block",
-      "observed": "1100 bps from market",
-      "threshold": "block at >= 300 bps",
-      "detail": "Quoted $68.39 vs CoinGecko market $61.61. Paying this quote overpays by 11.00%."
+      "observed": "1099 bps over market",
+      "threshold": "block at >= 300 bps either way",
+      "detail": "Quoted $68.46 vs CoinGecko market $61.68. Paying this quote overpays by 10.99%."
+    },
+    {
+      "check": "data-freshness",
+      "outcome": "pass",
+      "observed": "market data fetched 1s ago",
+      "threshold": "warn when live data is older than 180s",
+      "detail": "Verdict rests on freshly fetched market data."
     },
     {
       "check": "liquidity",
       "outcome": "pass",
-      "observed": "$4,227,269,377 traded in 24h",
+      "observed": "$4,231,770,050 traded in 24h",
       "threshold": "warn below $1,000,000",
       "detail": "24h volume supports a payment of this size."
     },
     {
       "check": "volatility",
       "outcome": "pass",
-      "observed": "4.43% in 24h",
+      "observed": "4.39% in 24h",
       "threshold": "warn at >= 15%",
       "detail": "24h move is inside the normal band."
     },
@@ -36,10 +43,17 @@
       "detail": "Amount is inside the per-payment ceiling."
     },
     {
+      "check": "mint-price-consistency",
+      "outcome": "pass",
+      "observed": "mint pools price it 76 bps from the solana market price",
+      "threshold": "warn at >= 300 bps, block at >= 1000 bps",
+      "detail": "Mint spot price agrees with the market price; the mint is the token the quote names."
+    },
+    {
       "check": "pool-liquidity",
       "outcome": "pass",
-      "observed": "$1,972,982,108.31 in deepest pool (raydium-clmm)",
-      "threshold": "warn below $250,000",
+      "observed": "$1,972,982,108.31 in deepest pool (raydium-clmm); payment is 0.00% of it",
+      "threshold": "warn below $250,000 reserve or >= 5% impact, block below $25,000 or >= 25% impact",
       "detail": "Deepest pool can absorb this payment."
     },
     {
@@ -55,6 +69,13 @@
       "observed": "top 10 holders own 59.7% of supply",
       "threshold": "warn at >= 50%, block at >= 75%",
       "detail": "Concentrated supply: a few wallets can move or dump this market."
+    },
+    {
+      "check": "honeypot",
+      "outcome": "info",
+      "observed": "CoinGecko honeypot status unknown for this mint",
+      "threshold": "any honeypot flag blocks",
+      "detail": "Honeypot detection does not cover this mint; pool, holder and authority checks carry the weight here."
     },
     {
       "check": "mint-authority",
@@ -79,14 +100,14 @@
     }
   ],
   "dataSource": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
-  "dataFetchedAt": "2026-12-07T07:45:36.555Z",
+  "dataFetchedAt": "2026-12-07T07:52:28.012Z",
   "dataMode": "live",
   "onchain": {
     "symbol": "SOL",
     "topPoolReserveUsd": 1972982108.3058,
-    "topPoolAgeDays": 1.4129303703703704,
-    "oldestPoolAgeDays": 220.3233586111111,
-    "top10HolderPct": 59.6606,
+    "topPoolAgeDays": 1.4176845601851853,
+    "oldestPoolAgeDays": 220.32811280092594,
+    "top10HolderPct": 59.6798,
     "gtScore": 89.6103896103896,
     "mintAuthority": "no",
     "freezeAuthority": "no",
@@ -97,6 +118,6 @@
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders",
       "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info"
     ],
-    "fetchedAt": "2026-12-07T07:45:38.184Z"
+    "fetchedAt": "2026-12-07T07:52:28.946Z"
   }
 }
